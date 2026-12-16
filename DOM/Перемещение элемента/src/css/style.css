@@ -1,0 +1,22 @@
+body {
+    color: #999;
+}
+
+.title {
+    color: green;
+    text-align: center;
+}
+
+.table {
+    max-width: 600px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    margin: 0 auto;
+}
+
+.cell {
+    aspect-ratio: 1;
+    border: 2px solid green;
+    display: flex;
+    justify-content: center;
+}
