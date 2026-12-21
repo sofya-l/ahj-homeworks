@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Document</title>
+</head>
+<body>
+  <h1 class="title">Галерея изображений</h1>
+  <form class="image-form" novalidate>
+    <label for="image-name">Название</label>
+    <input id="image-name" type="text" class="image-name">
+
+    <label for="image-url">Ссылка на изображение</label>
+    <input id="image-url" type="text" class="image-url">
+
+    <p class="url-error" hidden>Неверный URL изображения</p>
+
+    <button type="submit">Добавить</button>
+  </form>
+
+  <div class="gallery">
+  </div>
+</body>
+</html>

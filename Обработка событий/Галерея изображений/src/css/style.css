@@ -1,0 +1,61 @@
+.title {
+    text-align: center;
+}
+
+.image-form {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 15px;
+    max-width: 600px;
+    margin: 40px auto;
+    border: 1px solid black;
+    border-radius: 5px;
+    padding: 20px 12px;
+}
+
+.image-form button {
+    grid-column: 2;
+    justify-self: start;
+}
+
+.url-error {
+    grid-column: 2;
+    color: red;
+}
+
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+} 
+
+.image-card {
+    position: relative;
+
+}
+
+.delete-btn {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid black;
+    background-color: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    cursor: pointer;
+    
+}
+
+.delete-btn::after {
+    content: '×';
+    font-size: 30px;
+    text-align: center;
+}
