@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Document</title>
+</head>
+<body>
+  <main class="validator">
+  <h1 class="validator-title">Credit Card Validator</h1>
+
+  <div class="payment-systems">
+    <div class="payment-system" data-system="visa">
+      <img src="./img/visa.svg" alt="Visa">
+    </div>
+
+    <div class="payment-system" data-system="mastercard">
+      <img src="./img/mastercard.svg" alt="Mastercard">
+    </div>
+
+    <div class="payment-system" data-system="mir">
+      <img src="./img/mir.svg" alt="Мир">
+    </div>
+
+    <div class="payment-system" data-system="amex">
+      <img src="./img/amex.svg" alt="American Express">
+    </div>
+
+    <div class="payment-system" data-system="discover">
+      <img src="./img/discover.svg" alt="Discover">
+    </div>
+
+    <div class="payment-system" data-system="jcb">
+      <img src="./img/jcb.svg" alt="JCB">
+    </div>
+  </div>
+
+  <form class="card-form" novalidate>
+    <label class="visually-hidden" for="card-number">
+      Номер карты
+    </label>
+
+    <input
+      id="card-number"
+      class="card-input"
+      type="text"
+      inputmode="numeric"
+      autocomplete="off"
+      placeholder="Введите номер карты"
+    >
+
+    <button class="validate-btn" type="submit">
+      Click to Validate
+    </button>
+  </form>
+
+  <p class="validation-message" role="status" aria-live="polite"></p>
+</main>
+</body>
+</html>
