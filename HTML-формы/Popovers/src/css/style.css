@@ -1,0 +1,33 @@
+
+body {
+}
+
+.btn-block{
+    margin: 200px;
+}
+
+.btn{
+    background-color: crimson;
+    color: white;
+    border: 0px;
+    border-radius: 5px;
+    font-size: 20px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.popover-block {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  box-sizing: border-box;
+  width: 276px;
+}
+
+.popover-title{
+    background-color:whitesmoke;
+    margin: 0px;
+    padding: 3px;
+}
+
+
