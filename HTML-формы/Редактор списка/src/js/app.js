@@ -1,146 +1,56 @@
+import ProductService from './ProductService.js';
+import ProductTable from './ProductTable.js';
+import ProductPopover from './ProductPopover.js';
+
 const addBtn = document.querySelector('.add-btn');
-const popoverDiv = document.querySelector('.popover-div');
-const popoverCancel = document.querySelector('.popover-cancel');
-const form = document.querySelector('.form');
 const tbody = document.querySelector('.tbody');
-let idEditProd = null;
-let idNew = 2;
+const popoverDiv = document.querySelector('.popover-div');
 
-const nameInput = document.getElementById('product-name');
-const priceInput = document.getElementById('product-price');
-const nameError = document.querySelector('.name-error');
-const priceError = document.querySelector('.price-error');
+const service = new ProductService();
+const table = new ProductTable(tbody);
+const popover = new ProductPopover(popoverDiv);
 
-let products = [
-    { id: 1, name: 'iPhone', price: 100000 }
-];
+service.add('iPhone', 100000);
 
-renderProducts();
+function render() {
+    table.render(service.getProducts());
+}
 
 addBtn.addEventListener('click', () => {
-    form.reset();
-    cleanError();
-    popoverDiv.showPopover();
-    idEditProd = null;
-})
+    popover.openAdd();
+});
 
-popoverCancel.addEventListener('click', () => {
-    popoverDiv.hidePopover();
-})
+table.bindEvents(
+    (id) => {
+        const product = service.getProductById(id);
 
+        if (product) {
+            popover.openEdit(product);
+        }
+    },
 
-tbody.addEventListener('click', (e) => {
-    const btn = e.target.closest('button');
+    (id) => {
+        service.delete(id);
+        render();
+    }
+);
 
-    if (!btn) return;
+popover.bindEvents((id, name, price) => {
+    const errors = service.validate(name, price);
 
-    const row = btn.closest('tr');
-    const id = Number(row.dataset.id);
-    const product = products.find(p => p.id === id);
-
-    if (btn.classList.contains('btn-edit')) {
-        nameInput.value = product.name;
-        priceInput.value = product.price;
-        cleanError();
-        popoverDiv.showPopover();
-        idEditProd = id;
+    if (Object.keys(errors).length > 0) {
+        popover.showErrors(errors);
+        return;
     }
 
-    if (btn.classList.contains('btn-delete')) {
-        products = products.filter(p => p.id !== id)
-        renderProducts();
-    }
-})
-
-form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (!validateForm()) return;
-    if(idEditProd === null) {
-        let productNew = {id: idNew, name: nameInput.value.trim(), price: Number(priceInput.value) };
-        idNew++;
-        products.push(productNew);
+    if (id === null) {
+        service.add(name, price);
     } else {
-        const product = products.find(p => p.id === idEditProd);
-        product.name = nameInput.value.trim();
-        product.price = Number(priceInput.value);
-    }
-    popoverDiv.hidePopover();
-    renderProducts();
-})
-
-function renderProducts() {
-    tbody.replaceChildren();
-
-    products.forEach(product => {
-        const tr = document.createElement('tr');
-        const nameTd = document.createElement('td');
-        const priceTd = document.createElement('td');
-        const btnTd = document.createElement('td');
-
-        const btnEdit = document.createElement('button');
-        const btnDelete = document.createElement('button');
-
-
-        nameTd.textContent = product.name;
-        priceTd.textContent = product.price;
-
-        btnEdit.textContent = '✎';
-        btnEdit.classList.add('btn', 'btn-edit')
-        btnEdit.type = 'button';
-
-        btnDelete.textContent = '✕';
-        btnDelete.classList.add('btn', 'btn-delete')
-        btnDelete.type = 'button';
-
-        btnTd.append(btnEdit, btnDelete);
-
-        tr.dataset.id = product.id;
-        tr.append(nameTd, priceTd, btnTd);
-
-        tbody.appendChild(tr);
-    })
-}
-
-function validateForm() {
-    let nameCheck = nameInput.value.trim();
-    if(nameCheck === '') {
-        nameError.textContent = 'Нельзя добавить товар без имени';
-        nameInput.classList.add('input-error');
-        return false;
-    } else {
-        nameError.textContent = '';
-        nameInput.classList.remove('input-error');
+        service.update(id, name, price);
     }
 
-    const priceCheck = Number(priceInput.value);
+    popover.close();
+    render();
+});
 
-    if (!Number.isFinite(priceCheck) || priceCheck <= 0) {
-        priceError.textContent = 'Стоимость должна быть положительным числом';
-        priceInput.classList.add('input-error');
-        return false;
-    } else {
-        priceError.textContent = '';
-        priceInput.classList.remove('input-error');
-    }
-
-    return true;
-}
-
-function cleanError() {
-    nameError.textContent = '';
-    nameInput.classList.remove('input-error');
-
-    priceError.textContent = '';
-    priceInput.classList.remove('input-error');
-}
-
-nameInput.addEventListener('input', () => {
-    nameError.textContent = '';
-    nameInput.classList.remove('input-error');
-})
-
-priceInput.addEventListener('input', () => {
-    priceError.textContent = '';
-    priceInput.classList.remove('input-error');
-})
-
+render();
